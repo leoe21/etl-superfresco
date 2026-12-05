@@ -19,7 +19,9 @@ def main():
     cargar(resumen, SALIDA)        # L: guardar el resultado en CSV
     cargar_bd(resumen, SALIDA_DB)  # L (bis): guardar el resultado en una base con ORM
     top = resumen.iloc[0]          # la 1a fila: la categoria con mas ingreso
+    total_ingresos = resumen["valor"].sum()
     print(f"Categoria lider: {top['categoria']} ({top['valor']})")
+    print(f"Total ingresos procesados: {total_ingresos}")
     print("ETL terminado.")
 
 
